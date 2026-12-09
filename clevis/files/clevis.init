@@ -278,8 +278,6 @@ start_service() {
 	procd_set_param command /bin/sh -c "/etc/init.d/clevis worker"
 	procd_set_param stdout 1
 	procd_set_param stderr 1
-	# Ensures the daemon frees system memory loops if it encounters a critical thread drop
-	procd_set_param respawn 0 0 0
 	procd_close_instance
 }
 
